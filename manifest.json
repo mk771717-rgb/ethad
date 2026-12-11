@@ -1,0 +1,19 @@
+{
+  "name": "منصة إدارة حسابات العمارات",
+  "short_name": "اتحاد الملاك",
+  "start_url": "https://mk771717-rgb.github.io/ethad/",
+  "scope": "/ethad/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://mk771717-rgb.github.io/ethad/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
