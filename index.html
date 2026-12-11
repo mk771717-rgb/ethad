@@ -3,10 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#090d16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>منصة إدارة حسابات العمارات</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        (function setupEmbeddedPWA() {
+            try {
+                const canvas = document.createElement("canvas");
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext("2d");
+
+                // خلفية كحلي داكنة
+                ctx.fillStyle = "#090d16";
+                ctx.fillRect(0, 0, 512, 512);
+
+                // إطار داخلي أخضر زمردي
+                ctx.fillStyle = "#059669";
+                ctx.beginPath();
+                ctx.roundRect(48, 48, 416, 416, 84);
+                ctx.fill();
+
+                // أيقونة العمارة في المنتصف
+                ctx.font = "220px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("🏢", 256, 266);
+
+                const iconDataUrl = canvas.toDataURL("image/png");
+
+                const appleIcon = document.createElement("link");
+                appleIcon.rel = "apple-touch-icon";
+                appleIcon.href = iconDataUrl;
+                document.head.appendChild(appleIcon);
+
+                const baseUrl = window.location.href.split("?")[0].split("#")[0];
+                const manifestObj = {
+                    name: "منصة إدارة حسابات العمارات",
+                    short_name: "اتحاد الملاك",
+                    start_url: baseUrl,
+                    scope: baseUrl.substring(0, baseUrl.lastIndexOf("/") + 1),
+                    display: "standalone",
+                    background_color: "#090d16",
+                    theme_color: "#090d16",
+                    orientation: "portrait",
+                    dir: "rtl",
+                    lang: "ar",
+                    icons: [
+                        {
+                            src: iconDataUrl,
+                            sizes: "512x512",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        }
+                    ]
+                };
+
+                const manifestEncoded = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+                const manifestLink = document.createElement("link");
+                manifestLink.rel = "manifest";
+                manifestLink.href = manifestEncoded;
+                document.head.appendChild(manifestLink);
+            } catch (e) {}
+        })();
+    </script>
     <style>
         :root {
             --navy-950: #090d16;
@@ -2788,6 +2852,10 @@
 
         async function initApp() {
             closeAllModals();
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("./sw.js").catch(() => {});
+            }
+
             const params = new URLSearchParams(window.location.search);
             const urlBuildingCode = sanitizeCode(params.get("building"));
 
